@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Weather App</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .weather-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 8px;
+            background: #4facfe;
+            color: white;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        button:hover {
+            background: #3584e4;
+        }
+
+        .city {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .date {
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .icon {
+            font-size: 60px;
+        }
+
+        .temp {
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .weather {
+            font-size: 20px;
+            margin: 10px 0;
+        }
+
+        .details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<div class="weather-card">
+    <input type="text" id="cityInput" placeholder="Enter city name">
+    <br>
+    <button onclick="updateWeather()">Get Weather</button>
+
+    <div class="city" id="city">Chennai</div>
+    <div class="date" id="date"></div>
+
+    <div class="icon" id="icon">☀️</div>
+    <div class="temp" id="temp">32°C</div>
+    <div class="weather" id="weather">Sunny</div>
+
+    <div class="details">
+        <div>💧 Humidity<br><strong id="humidity">65%</strong></div>
+        <div>🌬 Wind<br><strong id="wind">12 km/h</strong></div>
+    </div>
+</div>
+
+<script>
+    function updateWeather() {
+        const city = document.getElementById("cityInput").value;
+
+        if (city === "") {
+            alert("Please enter a city name");
+            return;
+        }
+
+        const temp = Math.floor(Math.random() * 15) + 25;
+        const humidity = Math.floor(Math.random() * 30) + 50;
+        const wind = Math.floor(Math.random() * 10) + 5;
+
+        const weatherTypes = [
+            { text: "Sunny", icon: "☀️" },
+            { text: "Cloudy", icon: "☁️" },
+            { text: "Rainy", icon: "🌧️" },
+            { text: "Storm", icon: "⛈️" }
+        ];
+
+        const randomWeather = weatherTypes[Math.floor(Math.random() * weatherTypes.length)];
+
+        document.getElementById("city").innerText = city;
+        document.getElementById("temp").innerText = temp + "°C";
+        document.getElementById("weather").innerText = randomWeather.text;
+        document.getElementById("icon").innerText = randomWeather.icon;
+        document.getElementById("humidity").innerText = humidity + "%";
+        document.getElementById("wind").innerText = wind + " km/h";
+    }
+
+    // Show today's date
+    const today = new Date();
+    document.getElementById("date").innerText =
+        today.toDateString();
+</script>
+
+</body>
+</html>
